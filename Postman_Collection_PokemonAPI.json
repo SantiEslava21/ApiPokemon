@@ -1,0 +1,184 @@
+
+{
+  "info": {
+    "name": "PokemonAPI Collection",
+    "description": "Colección para probar los endpoints del Sistema de Registro de Pokémon",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Obtener todos los registros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=getAll",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "getAll"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener registro por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=getById&id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "getById"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Buscar registros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=search&query=pikachu",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "search"
+            },
+            {
+              "key": "query",
+              "value": "pikachu"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Consultar PokéAPI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=getExternal&param=pikachu",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "getExternal"
+            },
+            {
+              "key": "param",
+              "value": "pikachu"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear nuevo registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Bulbasaur\",\n  \"pokemonId\": 1,\n  \"tipo1\": \"Grass\",\n  \"tipo2\": \"Poison\",\n  \"altura\": 0.7,\n  \"peso\": 6.9,\n  \"habilidad1\": \"Overgrow\",\n  \"habilidadOculta\": \"Chlorophyll\",\n  \"hp\": 45,\n  \"ataque\": 49,\n  \"defensa\": 49,\n  \"ataqueEspecial\": 65,\n  \"defensaEspecial\": 65,\n  \"velocidad\": 45,\n  \"spriteUrl\": \"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png\",\n  \"nombreEntrenador\": \"Entrenador Ejemplo\",\n  \"emailEntrenador\": \"entrenador@example.com\",\n  \"apodo\": \"Bulby\",\n  \"nivel\": 5,\n  \"esCapturado\": true,\n  \"fechaCaptura\": \"2024-03-01\",\n  \"observaciones\": \"Mi primer Bulbasaur\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=create",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "create"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar registro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Bulbasaur\",\n  \"pokemonId\": 1,\n  \"tipo1\": \"Grass\",\n  \"tipo2\": \"Poison\",\n  \"altura\": 0.7,\n  \"peso\": 6.9,\n  \"habilidad1\": \"Overgrow\",\n  \"habilidadOculta\": \"Chlorophyll\",\n  \"hp\": 45,\n  \"ataque\": 49,\n  \"defensa\": 49,\n  \"ataqueEspecial\": 65,\n  \"defensaEspecial\": 65,\n  \"velocidad\": 45,\n  \"spriteUrl\": \"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png\",\n  \"nombreEntrenador\": \"Entrenador Modificado\",\n  \"emailEntrenador\": \"nuevoemail@example.com\",\n  \"apodo\": \"Bulby\",\n  \"nivel\": 10,\n  \"esCapturado\": true,\n  \"fechaCaptura\": \"2024-03-01\",\n  \"observaciones\": \"Bulbasaur ha subido de nivel\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?action=update&id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "action",
+              "value": "update"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar registro",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/PokemonApi/pokemon?id=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["PokemonApi", "pokemon"],
+          "query": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
